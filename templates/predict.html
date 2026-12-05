@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Predict · NepalFloodAI{% endblock %}{% block content %}
+<div class="page-head"><span class="eyebrow">MODEL INPUT</span><h1>Flood risk prediction</h1><p>Enter measurements from a consistent, documented source and unit system, including air temperature in °C.</p></div>
+{% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+{% if result %}<div class="result"><small>PROTOTYPE RESULT · {{ result.location }}</small><h2>{{ result.risk }} risk</h2><p>{% if result.confidence is not none %}Model probability for its selected class: {{ result.confidence }}%.{% else %}Confidence unavailable.{% endif %}</p><p>Not an official warning. Follow local authorities and DHM advisories.</p></div>{% endif %}
+<form class="form-card" method="post"><label>Location / station<input name="location" placeholder="e.g. Koshi Basin" required></label>
+<div class="form-grid"><label>Rainfall in last 24h (mm)<input type="number" name="rainfall_24h" min="0" step="any" required></label>
+<label>Rainfall in last 72h (mm)<input type="number" name="rainfall_72h" min="0" step="any" required></label>
+<label>River discharge (m³/s)<input type="number" name="river_discharge" min="0" step="any" required></label>
+<label>Soil wetness (0–1)<input type="number" name="soil_wetness" min="0" max="1" step="any" required></label>
+<label>Elevation (metres)<input type="number" name="elevation" step="any" required></label>
+<label>Air temperature (°C)<input type="number" name="temperature_c" min="-30" max="60" step="any" required></label></div>
+<div class="notice"><strong>Why temperature?</strong> Higher temperatures can speed up seasonal snow and glacier melt in the Himalayas. Meltwater may add to river flow and contribute to downstream flood risk. Temperature is only an indirect indicator; this prototype does not directly measure glacier melt.</div>
+<button class="btn" type="submit">Predict risk</button></form>
+<p class="muted">Use the exact feature definitions and units used to train the model. Do not enter guessed readings for real safety decisions.</p>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}NepalFloodAI · Home{% endblock %}{% block content %}
+<section class="hero"><div><span class="eyebrow">AI + MACHINE LEARNING · NEPAL</span><h1>Understand flood risk.<br><em>Prepare earlier.</em></h1>
+<p>A student-built research prototype that classifies flood risk from rainfall, river discharge, soil wetness and elevation inputs.</p><a class="btn" href="/predict">Try a prediction</a></div>
+<div class="hero-card"><div class="pulse"></div><small>MODEL WORKFLOW</small><h3>Environmental data</h3><p>↓</p><h3>Random Forest</h3><p>↓</p><h3>Risk classification</h3><div class="pills"><span>Low</span><span>Medium</span><span>High</span></div></div></section>
+<section class="grid"><article><h3>Prediction</h3><p>Submit environmental measurements and get a prototype risk category.</p></article><article><h3>History</h3><p>Review previously submitted predictions stored in SQLite.</p></article><article><h3>Transparent limitations</h3><p>Predictions depend on training data quality and are not emergency alerts.</p></article></section>
+<div class="notice"><strong>Important:</strong> The included demo model uses synthetic teaching data. It demonstrates the software pipeline only and must not be used for real-world safety decisions.</div>{% endblock %}

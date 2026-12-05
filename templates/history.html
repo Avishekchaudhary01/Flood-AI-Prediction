@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}History · NepalFloodAI{% endblock %}{% block content %}
+<div class="page-head"><span class="eyebrow">RECORDS</span><h1>Prediction history</h1><p>Saved locally in the SQLite database.</p></div>
+{% if rows %}<div class="table-wrap"><table><tr><th>Time</th><th>Location</th><th>Rain 24h</th><th>River flow</th><th>Temperature (°C)</th><th>Risk</th></tr>{% for r in rows %}<tr><td>{{ r.created_at }}</td><td>{{ r.location }}</td><td>{{ r.rainfall_24h }}</td><td>{{ r.river_discharge }}</td><td>{{ r.temperature_c if r.temperature_c is not none else "—" }}</td><td><span class="risk {{ r.risk|lower }}">{{ r.risk }}</span></td></tr>{% endfor %}</table></div>{% else %}<p class="empty">No records saved yet.</p>{% endif %}{% endblock %}

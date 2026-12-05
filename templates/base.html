@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}NepalFloodAI{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><nav><a class="brand" href="/">NepalFloodAI</a><div><a href="/dashboard">Dashboard</a><a href="/predict">Predict</a><a href="/history">History</a></div></nav>
+<main>{% block content %}{% endblock %}</main><footer>Research prototype only · Not an official flood warning service</footer></body></html>
