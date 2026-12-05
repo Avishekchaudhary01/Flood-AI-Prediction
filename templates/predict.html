@@ -1,6 +1,13 @@
 {% extends "base.html" %}{% block title %}Predict · NepalFloodAI{% endblock %}{% block content %}
-<div class="page-head"><span class="eyebrow">MODEL INPUT</span><h1>Flood risk prediction</h1><p>Enter measurements from a consistent, documented source and unit system, including air temperature in °C.</p></div>
-{% if error %}<div class="notice error">{{ error }}</div>{% endif %}
+<div class="page-head"><span class="eyebrow">MODEL INPUT</span><h1>Flood risk prediction</h1>
+    <p>Enter measurements from a consistent, documented source and unit system, including air temperature in °C.</p>
+
+</div>
+{% if error %}
+
+<div class="notice error">{{ error }}
+
+</div>{% endif %}
 {% if result %}<div class="result"><small>PROTOTYPE RESULT · {{ result.location }}</small><h2>{{ result.risk }} risk</h2><p>{% if result.confidence is not none %}Model probability for its selected class: {{ result.confidence }}%.{% else %}Confidence unavailable.{% endif %}</p><p>Not an official warning. Follow local authorities and DHM advisories.</p></div>{% endif %}
 <form class="form-card" method="post"><label>Location / station<input name="location" placeholder="e.g. Koshi Basin" required></label>
 <div class="form-grid"><label>Rainfall in last 24h (mm)<input type="number" name="rainfall_24h" min="0" step="any" required></label>

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NepalFloodAI
 
 An educational research prototype for classifying flood-risk categories in Nepal from environmental input features.
@@ -65,3 +66,6 @@ Use identical definitions, units, and temporal alignment in training and inferen
 
 ## Project limitations
 This starter does not include live official data ingestion, a validated warning threshold, SMS gateway integration, GIS boundary datasets or a safety-certified alert system.
+=======
+# Flood-AI-Prediction
+>>>>>>> f39ff30bfb8647f5b75bbb813b18d3a6424925b3
